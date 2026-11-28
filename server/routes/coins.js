@@ -41,7 +41,13 @@ router.get('/', async (req, res) => {
     })
     setCache(cacheKey, data)
     res.json(data)
-  } catch (err) {
+     } catch (err) {
+    console.error('CoinGecko markets request failed:', {
+      message: err.message,
+      status: err.response?.status,
+      response: err.response?.data,
+      code: err.code,
+    })
     // Return cached data even if expired during rate limit
     const stale = cache[`coins_page_${page}`]
     if (stale) return res.json(stale.data)
